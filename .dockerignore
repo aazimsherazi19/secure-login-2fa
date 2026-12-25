@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/.mail
+**/*.log
+**/*.pem
+.git
+.mysql
+.mysql-data
+.mysql-init.sql
+backend/tests
+docs

@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-ink: #0a1120;
+  --color-panel: #111b2e;
+  --color-raised: #1a2740;
+  --color-line: #2a3a58;
+  --color-text: #e8eef8;
+  --color-muted: #a3b4ce;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4fd0;
+  --color-link: #7cb0ff;
+  --color-cyan: #4fd1e5;
+  --color-good: #4ad395;
+  --color-warn: #f4bd57;
+  --color-bad: #ff8b8b;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-ink font-sans text-text antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}

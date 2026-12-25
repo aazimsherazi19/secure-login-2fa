@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.mail/
+.mysql/
+.mysql-data/
+.mysql-init.sql
+*.log
+*.pem
+.vercel/
