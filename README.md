@@ -100,11 +100,15 @@ Password reset links use `APP_URL` in `backend/.env`. It is `http://localhost:51
 
 The code is in a private GitHub repository. Vercel serves the React site and runs the API as one function in Singapore, next to the TiDB database. The online and local versions share that database, so an account works in both.
 
-To publish a change, sign in once with `vercel login`, then run:
+To publish a change, push it to the `main` branch, and Vercel updates the site in about a minute:
 
 ```powershell
-vercel deploy --prod
+git add -A
+git commit -m "Describe the change"
+git push
 ```
+
+Run `npm test` before pushing. Vercel does not run the tests.
 
 - `vercel.json` holds the build and header settings, and `api/index.mjs` starts the API.
 - The settings are in the Vercel project under **Settings, Environment Variables**, for Production only. The encryption keys must stay the same as in `backend/.env`, or stored 2FA secrets stop working. The database administrator's login is not there.
